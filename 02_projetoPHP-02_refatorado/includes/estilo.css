@@ -1,0 +1,794 @@
+/* ════════════════════════════════════════════════════════════
+ * Disciplina : Desenvolvimento Web II (DWII)
+ * Projeto    : Portfólio Pessoal — versão refatorada
+ * Arquivo    : includes/style.css
+ * Autor      : Joice Martins
+ * Data       : 19/04/2026
+ * Escopo     : CSS global unificado — serve todas as páginas
+ *              do projeto. Incorpora os estilos de apresentação
+ *              (anteriormente em 00_apresentacao/style.css).
+ * ════════════════════════════════════════════════════════════ */
+ :root {
+    --white: #ffffff;
+    --cream: #f5f1ec;
+    --rose: #8b6a52;
+    --deep: #3e2f25;
+    --mid: #6b4f3a;
+    --accent: #8b6a52;
+    --light-mid: #c8b8ab;
+    --verde: #a8e6a3;
+    --black: #000000;
+}
+
+* {
+    margin: 0;
+}
+
+body {
+    background-color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+h1 {
+    text-align: center;
+    font-size: 77px;
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 8px;
+    font-style: italic;
+    color: var(--accent);
+}
+
+h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: var(--accent);
+}
+
+h3 {
+    margin-left: 10px;
+}
+
+h3 a {
+    color: var(--accent);
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+h3 a:hover {
+    text-decoration: underline;
+}
+
+nav {
+    background: var(--deep);
+    padding: 25px 60px;
+}
+
+nav a {
+    color: var(--accent);
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+nav a.ativo {
+    color: var(--white);
+}
+
+.container {
+    background-color: var(--white);
+    border-radius: 20px;
+    color: var(--mid);
+    text-align: center;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+}
+
+.container p {
+    margin: 8px;
+}
+
+.inicio, .sobre, .projetos {
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+.inicio {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.sobre {
+    padding: 40px 20px 60px;
+}
+
+.projetos {
+    padding: 70px 20px;
+}
+
+.secao {
+    margin: 20px auto;
+}
+
+.inicio p {
+    font-size: 15px;
+    color: var(--mid);
+}
+
+.sobre p {
+    text-align: center;
+    font-size: 17px;
+    color: var(--mid);
+}
+
+.projetos p {
+    color: var(--mid);
+}
+
+.conceitos {
+    font-size: 13px;
+    color: var(--mid);
+    margin-top: 8px;
+}
+
+.gerado {
+    text-align: right;
+    font-size: 13px;
+    color: var(--mid);
+    margin-top: 8px;
+}
+
+.msg {
+    margin: 20px;
+}
+
+.form {
+    padding-left: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+label {
+    font-size: 15px;
+    color: var(--mid);
+    font-weight: bold;
+}
+
+input, select, textarea {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--mid);
+    width: 90%;
+}
+
+form input {
+    max-width: 300px;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(176, 90, 72, 0.2);
+}
+
+button {
+    background-color: var(--accent);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+button:hover {
+    background-color: var(--rose);
+    transform: translateY(-1px);
+}
+
+.erro {
+    background-color: var(--white);
+    border-radius: 20px;
+    color: var(--mid);
+    max-width: 800px;
+    margin: 20px auto -30px auto;
+    padding: 20px;
+}
+
+.btn {
+    margin: 40px auto;
+    text-align: center;
+}
+
+.btn a {
+    font-weight: bold;
+    background-color: var(--accent);
+    padding: 20px;
+    border-radius: 20px;
+    color: var(--white);
+}
+
+.btn a:hover {
+    background-color: var(--rose);
+    cursor: pointer;
+}
+
+.obrigado {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    max-width: 100%;
+}
+
+.titulo {
+    padding-bottom: 20px;
+}
+
+.sla {
+    background: var(--black);
+    color: var(--verde);
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-top: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+}
+
+footer {
+    background: var(--deep);
+    padding: 20px 80px;
+    color: var(--cream);
+    text-align: center;
+    margin-top: 60px;
+    font-size: 14px;
+}
+
+.voltar {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 15px;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.voltar:hover {
+    text-decoration: underline;
+}
+
+.card {
+    background-color: var(--cream);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 20px;
+    text-align: left;
+    border: 1px solid var(--light-mid);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 22px;
+    color: var(--accent);
+}
+
+.card span {
+    background: var(--light-mid);
+    color: var(--deep);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.card p {
+    margin-top: 10px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+.filtros-categorias {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.filtros-categorias a {
+    background: var(--cream);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    border: 1px solid var(--light-mid);
+}
+
+.filtros-categorias a:hover {
+    background: var(--accent);
+    color: var(--white);
+}
+
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-container label {
+    width: 100%;
+    max-width: 300px;
+    text-align: left;
+    margin-top: 10px;
+}
+
+.form-container input {
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 5px;
+}
+.form-container textarea {
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 5px;
+}
+.link-volta a {
+    color: var(--accent);
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+.link-volta a:hover {
+    text-decoration: underline;
+}
+
+.form-container button {
+    width: 100%;
+    max-width: 300px;
+    margin-top: 15px;
+}
+
+.card .detalhes{
+    display: block; 
+    text-align: right;
+}
+
+.paginacao {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+.paginacao {
+    display: flex;
+    margin-top: 30px;
+}
+
+.proximo {
+    margin-left: auto;
+}
+.btn-pag {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.btn-pag:hover {
+    text-decoration: underline;
+}
+.alerta-sucesso {
+    background-color: var(--cream);
+    font-weight: bold;
+    font-size: 15px;
+    border-radius: 8px;
+    color: var(--verde);
+    padding: 14px;
+    border-radius: 12px;
+    margin: 15px auto;
+    max-width: 300px;
+    text-align: center;
+}
+img{
+    width: 400px;
+    display: inline-block;
+}
+.alerta-erro {
+    background-color: var(--light-mid);
+    font-weight: bold;
+    font-size: 15px;
+    border-radius: 8px;
+    color: #721c24;
+    padding: 14px;
+    border-radius: 12px;
+    margin: 15px auto;
+    max-width: 300px;
+    text-align: center;
+    
+}
+
+/* ===== APRESENTAÇÃO (HOME) ===== */
+
+.apresentacao {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 40px 20px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* Foto */
+.foto-container {
+    flex-shrink: 0;
+}
+
+.foto-perfil {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--light-mid);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+/* Texto */
+.texto-container {
+    flex: 1;
+}
+
+.texto-container h2 {
+    font-size: 32px;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.texto-container p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Cards */
+.info-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.info-card {
+    background: var(--cream);
+    border: 1px solid var(--light-mid);
+    border-radius: 12px;
+    padding: 10px 16px;
+    transition: all 0.2s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-2px);
+    background: var(--accent);
+}
+
+.info-card:hover .card-texto {
+    color: var(--white);
+}
+
+.card-texto {
+    font-size: 14px;
+    color: var(--deep);
+    font-weight: bold;
+}
+/* ===== SOBRE ===== */
+
+.sobre {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 50px 30px;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.sobre h1 {
+    margin-bottom: 20px;
+}
+
+.sobre h2 {
+    margin-top: 35px;
+    margin-bottom: 15px;
+}
+
+/* textos */
+.sobre p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+/* destaque no nome */
+.sobre strong {
+    color: var(--accent);
+}
+
+/* formação acadêmica (cada item vira tipo um mini card) */
+.sobre p:nth-of-type(n+3) {
+    background: var(--cream);
+    border: 1px solid var(--light-mid);
+    border-radius: 10px;
+    padding: 12px;
+    margin: 10px auto;
+    max-width: 500px;
+    transition: all 0.2s ease;
+}
+
+.sobre p:nth-of-type(n+3):hover {
+    transform: translateY(-2px);
+    background: var(--accent);
+    color: var(--white);
+}
+
+/* botão voltar mais bonito */
+.sobre .btn {
+    margin-top: 30px;
+}
+
+.sobre .btn a {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+.sobre .btn a:hover {
+    background: var(--rose);
+    transform: translateY(-2px);
+}
+
+/* ===== ADMIN ===== */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.label-campo {
+    margin-bottom: 6px;
+    color: var(--mid);
+    font-weight: bold;
+}
+
+.input-texto {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--light-mid);
+    background: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--deep);
+    box-sizing: border-box;
+}
+
+.input-texto:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(176, 90, 72, 0.15);
+}
+
+
+/* ===== ADMIN ===== */
+
+.form-acoes {
+    display: inline;
+}
+
+.grupo-botoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+    align-items: center;
+}
+
+.filtro-admin {
+    margin: 20px 0;
+    text-align: left;
+}
+
+.filtro-admin select {
+    max-width: 220px;
+}
+
+.contador-projetos {
+    margin-top: 16px;
+    text-align: right;
+    color: var(--mid);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.alerta-sucesso p,
+.alerta-erro p {
+    margin: 0;
+}
+
+.tabela td {
+    vertical-align: middle;
+}
+
+.tabela td:last-child {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* BOTÕES */
+
+.btn-primario,
+.btn-secundario,
+.btn-perigo {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.btn-primario {
+    background: var(--accent);
+    color: var(--white);
+}
+
+.btn-primario:hover {
+    background: var(--rose);
+    transform: translateY(-2px);
+}
+
+.btn-secundario {
+    background: var(--cream);
+    color: var(--accent);
+    border: 1px solid var(--light-mid);
+}
+
+.btn-secundario:hover {
+    background: var(--light-mid);
+}
+
+.btn-perigo {
+    background: var(--deep);
+    color: var(--white);
+}
+
+.btn-perigo:hover {
+    background: var(--mid);
+}
+
+/* TABELA */
+
+.tabela {
+    width: 100%;
+    margin-top: 25px;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+.tabela thead {
+    background: var(--deep);
+    color: var(--white);
+}
+
+.tabela th,
+.tabela td {
+    padding: 14px;
+    border-bottom: 1px solid var(--cream);
+}
+
+.tabela tbody tr:hover {
+    background: var(--cream);
+}
+
+/* BADGES STATUS */
+
+.badge-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.badge-rascunho {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-publicado {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-arquivado {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.filtro-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+/* BOTÕES PAINEL */
+
+/* BOTÕES PAINEL */
+
+.btn-painel {
+    display: inline-block;
+    margin: 8px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--white) !important;
+    font-weight: bold;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.btn-painel:hover {
+    background: var(--rose);
+    color: var(--white) !important;
+    text-decoration: none !important;
+    transform: translateY(-2px);
+}
