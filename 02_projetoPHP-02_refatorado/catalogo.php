@@ -5,13 +5,6 @@
     $caminho_raiz = './';
     require_once __DIR__ . '/includes/conexao.php';
     $pdo = conectar();
-    $stmt = $pdo->query(
-        "Select * FROM tecnologias
-        WHERE status = 'ativo' 
-        ORDER BY nome ASC"
-    );
-    $tecnologias = $stmt->fetchAll();
-
     // Capturar o filtro da URL (vazio se não existir)
     $categoria = trim($_GET['categoria'] ?? '');
     $busca = trim($_GET['busca'] ?? '');
@@ -20,8 +13,9 @@
 
         $stmt = $pdo->prepare(
             "SELECT * FROM tecnologias 
-            WHERE nome LIKE :termo1
-            OR descricao LIKE :termo2
+            WHERE status = 'ativo'
+            AND (nome LIKE :termo1
+            OR descricao LIKE :termo2)
             ORDER BY nome"
         );
 
@@ -33,15 +27,27 @@
     }elseif ($categoria) {
         // Com filtro — prepare() porque tem variável do usuário
         $stmt = $pdo->prepare(
-            'SELECT * FROM tecnologias WHERE categoria = :cat ORDER BY nome'
+            "SELECT * FROM tecnologias
+            WHERE status = 'ativo'
+            AND categoria = :cat
+            ORDER BY nome"
         );
         $stmt->execute(['cat' => $categoria]);
     } else {
         // Sem filtro — query() porque não tem variável externa
-        $stmt = $pdo->query('SELECT * FROM tecnologias ORDER BY nome');
+        $stmt = $pdo->query(
+            "SELECT * FROM tecnologias
+            WHERE status = 'ativo'
+            ORDER BY nome"
+        );
     }
     $tecnologias = $stmt->fetchAll();
-    $stmtCat = $pdo->query("SELECT DISTINCT categoria FROM tecnologias ORDER BY categoria");
+    $stmtCat = $pdo->query(
+        "SELECT DISTINCT categoria
+        FROM tecnologias
+        WHERE status = 'ativo'
+        ORDER BY categoria"
+    );
     $categorias = $stmtCat->fetchAll();
 ?>
 <!DOCTYPE html>

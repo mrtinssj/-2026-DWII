@@ -49,7 +49,7 @@ if (!isset($pagina_atual))  $pagina_atual  = '';
 <!--
   <link> aponta para o CSS usando $caminho_raiz.
   Como todas as páginas do projeto refatorado estão na raiz,
-  $caminho_raiz será sempre './' → './includes/style.css'.
+  $caminho_raiz será sempre './' → './includes/estilo.css'.
   O padrão único elimina a necessidade de ajustar caminhos
   conforme a profundidade da pasta.
 -->

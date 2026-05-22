@@ -25,7 +25,7 @@
 $autor = isset($nome) ? htmlspecialchars($nome) : 'Portfólio';
 ?>
 
-<!-- <footer> sem style inline: visual controlado pelo style.css -->
+<!-- <footer> sem style inline: visual controlado pelo estilo.css -->
 <footer>
   <?php echo $autor; ?>
   &copy; <?php echo date('Y'); ?>

@@ -109,7 +109,7 @@ CREATE TABLE logs (
     id             INT UNSIGNED  NOT NULL AUTO_INCREMENT,
     tabela_afetada VARCHAR(50)   NOT NULL,
     registro_id    INT UNSIGNED  NOT NULL,
-    acao           ENUM('INSERT','UPDATE','STATUS') NOT NULL,
+    acao           ENUM('INSERT','UPDATE','STATUS','LOGIN','LOGIN_FAIL') NOT NULL,
     usuario_login  VARCHAR(50)       NULL DEFAULT NULL,
     detalhes       TEXT              NULL,
     criado_em      DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -124,7 +124,7 @@ CREATE TABLE logs (
 -- com: php -r "echo password_hash('admin2026', PASSWORD_BCRYPT);"
 -- O hash autêntico começa com $2y$ e tem 60 caracteres.
 INSERT INTO usuarios (login, senha, email) VALUES
-  ('admin', '$2y$10$.AURmfHRmDdMEwh7190dIuqzSmIVJFa5622VpR0p20Y/xvD/qLPNa', 'admin@portfolio.local');
+  ('admin', '$2y$10$KuznMKLQdQQN4eVH9AqUZeZAqr5smUpIYQ9xHP1BVy3cYHCV1nryu', 'admin@portfolio.local');
 
 -- Tecnologias: status assume 'ativo' por DEFAULT — não precisa listar.
 INSERT INTO tecnologias (nome, categoria, descricao, ano_criacao) VALUES

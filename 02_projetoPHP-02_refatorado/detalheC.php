@@ -2,7 +2,7 @@
 
     if (session_status() === PHP_SESSION_NONE) session_start();
 
-    $titulo_pagina = "Detalhe | Portifólio DWII";
+    $titulo_pagina = "Detalhe | Portfólio DWII";
     $pagina_atual = "catalogo";
     $caminho_raiz = './';
 
@@ -74,7 +74,7 @@
                 <tr>
                     <td>Cadastrado em</td>
                     <td>
-                        <?php echo date ('d/m/Y \\s H:i', strtotime ($tec ['criado_em'])) ; ?>
+                        <?php echo date ('d/m/Y \à\s H:i', strtotime ($tec ['criado_em'])) ; ?>
                     </td>
                 </tr>
             </table>

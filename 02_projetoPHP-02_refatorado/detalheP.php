@@ -26,10 +26,12 @@
     }
 
     $pagina_atual = 'projetos';
+    $titulo_pagina = $projeto['nome'] . ' - Portfólio';
+    $caminho_raiz = './';
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
     <?php require_once __DIR__ . '/includes/cabecalho.php'; ?>
 </head>
@@ -59,5 +61,6 @@
 
         <a class="voltar" href="projetos.php">Voltar</a>
     </div>
+    <?php require_once __DIR__ . '/includes/rodape.php'; ?>
 </body>
 </html>

@@ -55,7 +55,7 @@ $email     = 'Contato pelo formulário do portfólio';
 
   <!-- ── SEÇÃO DE APRESENTAÇÃO ─────────────────────────────
        Layout com foto à esquerda e texto à direita.
-       O CSS desta seção está definido em includes/style.css:
+       O CSS desta seção está definido em includes/estilo.css:
        .apresentacao usa flexbox para posicionar os elementos.
   -->
   <main>
@@ -89,7 +89,7 @@ $email     = 'Contato pelo formulário do portfólio';
 
         <!-- Cards de informação rápida
              Cada card tem um ícone e um texto descritivo.
-             As classes .info-cards e .info-card estão no style.css -->
+             As classes .info-cards e .info-card estão no estilo.css -->
         <div class="info-cards">
 
           <div class="info-card">

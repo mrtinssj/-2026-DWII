@@ -21,7 +21,12 @@
     }
 
     function redirecionar_se_logado(): void {
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (usuario_logado()) {
+            header('Location: painel.php');
+            exit;
+        }
     }
