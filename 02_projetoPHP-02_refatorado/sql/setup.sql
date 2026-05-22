@@ -121,10 +121,10 @@ CREATE TABLE logs (
 -- ════════════════════════════════════════════════════════════
 
 -- IMPORTANTE: substitua a string abaixo pelo hash que você gerou
--- com: php -r "echo password_hash('admin2026', PASSWORD_BCRYPT);"
+-- com: php -r "echo password_hash('dwii2026', PASSWORD_BCRYPT);"
 -- O hash autêntico começa com $2y$ e tem 60 caracteres.
 INSERT INTO usuarios (login, senha, email) VALUES
-  ('admin', '$2y$10$KuznMKLQdQQN4eVH9AqUZeZAqr5smUpIYQ9xHP1BVy3cYHCV1nryu', 'admin@portfolio.local');
+  ('admin', '$2y$10$9dl05eRBco5qDnPx0gcDhe6DUQb4JjHHw5L93JsITTaGTDR2qvo.a', 'admin@portfolio.local');
 
 -- Tecnologias: status assume 'ativo' por DEFAULT — não precisa listar.
 INSERT INTO tecnologias (nome, categoria, descricao, ano_criacao) VALUES

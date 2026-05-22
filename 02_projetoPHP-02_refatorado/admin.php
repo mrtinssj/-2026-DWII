@@ -131,7 +131,7 @@
 
     $projetos = $stmt->fetchAll();
 
-    $pagina_atual = 'painel';
+    $pagina_atual = 'crud';
     $titulo_pagina = 'Painel Admin - Portfolio';
     $caminho_raiz = './';
 ?>

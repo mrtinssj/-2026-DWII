@@ -35,6 +35,31 @@
         }
     }
 
+    function garantir_usuario_admin(PDO $pdo): void {
+        static $executado = false;
+
+        if ($executado) {
+            return;
+        }
+
+        $hash = '$2y$10$9dl05eRBco5qDnPx0gcDhe6DUQb4JjHHw5L93JsITTaGTDR2qvo.a';
+
+        $stmt = $pdo->prepare("
+            INSERT INTO usuarios (login, senha, email, status)
+            VALUES ('admin', :senha, 'admin@portfolio.local', 'ativo')
+            ON DUPLICATE KEY UPDATE
+                senha = VALUES(senha),
+                email = VALUES(email),
+                status = 'ativo'
+        ");
+
+        $stmt->execute([
+            ':senha' => $hash
+        ]);
+
+        $executado = true;
+    }
+
     function conectar(): PDO {
         $host = '127.0.0.1';
         $banco = 'portfolio';
@@ -44,7 +69,9 @@
 
         for ($tentativa = 1; $tentativa <= 5; $tentativa++) {
             try {
-                return new PDO($dsn, $usuario, $senha, opcoes_pdo());
+                $pdo = new PDO($dsn, $usuario, $senha, opcoes_pdo());
+                garantir_usuario_admin($pdo);
+                return $pdo;
             } catch (PDOException $e) {
                 $banco_nao_existe = str_contains($e->getMessage(), 'Unknown database')
                     || str_contains($e->getMessage(), '[1049]');
@@ -52,7 +79,9 @@
                 if ($banco_nao_existe) {
                     try {
                         executar_setup_banco($host, $usuario, $senha);
-                        return new PDO($dsn, $usuario, $senha, opcoes_pdo());
+                        $pdo = new PDO($dsn, $usuario, $senha, opcoes_pdo());
+                        garantir_usuario_admin($pdo);
+                        return $pdo;
                     } catch (Throwable $setupErro) {
                         die('Erro de conexao com o banco de dados.');
                     }

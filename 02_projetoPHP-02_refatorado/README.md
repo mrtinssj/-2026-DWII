@@ -287,7 +287,7 @@ http://localhost:8000/login.php
 
 ```text
 Login: admin
-Senha: admin2026
+Senha: dwii2026
 ```
 
 ---

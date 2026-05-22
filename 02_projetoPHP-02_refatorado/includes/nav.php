@@ -43,6 +43,10 @@
     <?php echo menu_class("catalogo", $pagina_atual); ?>>
     Catálogo
   </a>
+  <a href="<?php echo $caminho_raiz; ?>admin.php"
+    <?php echo menu_class("crud", $pagina_atual); ?>>
+    CRUD
+  </a>
   <?php if ($logado): ?>
     <a href="<?php echo $caminho_raiz; ?>painel.php"
       <?php echo menu_class("painel", $pagina_atual); ?>>

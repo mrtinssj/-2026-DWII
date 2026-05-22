@@ -40,6 +40,7 @@
 if (!isset($titulo_pagina)) $titulo_pagina = 'Portfólio DWII';
 if (!isset($caminho_raiz))  $caminho_raiz  = './';
 if (!isset($pagina_atual))  $pagina_atual  = '';
+$versao_css = filemtime(__DIR__ . '/estilo.css');
 ?>
 <!-- ── 3. Tags do <head> ──────────────────────────────────── -->
 <meta charset="UTF-8">
@@ -53,7 +54,7 @@ if (!isset($pagina_atual))  $pagina_atual  = '';
   O padrão único elimina a necessidade de ajustar caminhos
   conforme a profundidade da pasta.
 -->
-<link rel="stylesheet" href="<?php echo $caminho_raiz; ?>includes/estilo.css">
+<link rel="stylesheet" href="<?php echo $caminho_raiz; ?>includes/estilo.css?v=<?php echo $versao_css; ?>">
 
 <?php
 // ── 4. Incluir a navegação ───────────────────────────────────
