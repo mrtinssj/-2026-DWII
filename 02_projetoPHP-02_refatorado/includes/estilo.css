@@ -18,6 +18,9 @@
     --light-mid: #c8b8ab;
     --verde: #a8e6a3;
     --black: #000000;
+    --font-base: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+    --font-title: Georgia, 'Times New Roman', serif;
+    --font-code: 'Courier New', monospace;
 }
 
 * {
@@ -26,7 +29,9 @@
 
 body {
     background-color: var(--cream);
-    font-family: 'Cormorant Garamond', serif;
+    color: var(--mid);
+    font-family: var(--font-base);
+    line-height: 1.55;
 }
 
 a {
@@ -35,21 +40,26 @@ a {
 
 h1 {
     text-align: center;
-    font-size: 77px;
-    font-weight: 300;
+    font-family: var(--font-title);
+    font-size: 68px;
+    font-weight: 600;
     line-height: 1.05;
     margin-bottom: 8px;
-    font-style: italic;
+    font-style: normal;
     color: var(--accent);
 }
 
 h2 {
+    font-family: var(--font-title);
     font-size: 30px;
+    font-weight: 600;
     margin-bottom: 10px;
     color: var(--accent);
 }
 
 h3 {
+    font-family: var(--font-title);
+    font-weight: 600;
     margin-left: 10px;
 }
 
@@ -71,7 +81,9 @@ nav {
 nav a {
     color: var(--accent);
     margin-right: 20px;
-    font-weight: bold;
+    font-family: var(--font-base);
+    font-size: 14px;
+    font-weight: 700;
 }
 
 nav a:hover {
@@ -162,7 +174,7 @@ nav a.ativo {
 label {
     font-size: 15px;
     color: var(--mid);
-    font-weight: bold;
+    font-weight: 700;
 }
 
 input, select, textarea {
@@ -190,7 +202,8 @@ button {
     border-radius: 6px;
     font-size: 15px;
     cursor: pointer;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-base);
+    font-weight: 700;
 }
 
 button:hover {
@@ -242,7 +255,7 @@ button:hover {
     padding: 10px 16px;
     border-radius: 6px;
     margin-top: 10px;
-    font-family: 'Courier New', monospace;
+    font-family: var(--font-code);
     font-size: 13px;
 }
 
@@ -604,7 +617,7 @@ img{
     border-radius: 10px;
     border: 1px solid var(--light-mid);
     background: var(--cream);
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-base);
     font-size: 16px;
     color: var(--deep);
     box-sizing: border-box;
@@ -677,7 +690,7 @@ img{
     transition: all 0.2s ease;
     border: none;
     cursor: pointer;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-base);
 }
 
 .btn-primario {
