@@ -10,12 +10,12 @@
  * ════════════════════════════════════════════════════════════ */
  :root {
     --white: #ffffff;
-    --cream: #f5f1ec;
-    --rose: #8b6a52;
-    --deep: #3e2f25;
-    --mid: #6b4f3a;
-    --accent: #8b6a52;
-    --light-mid: #c8b8ab;
+    --cream: #f7f2ec;
+    --rose: #c47a6a;
+    --deep: #2b1f1a;
+    --mid: #7a5c52;
+    --accent: #b05a48;
+    --light-mid: #d4a898;
     --verde: #a8e6a3;
     --black: #000000;
 }

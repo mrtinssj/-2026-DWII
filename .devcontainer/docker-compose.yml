@@ -6,7 +6,7 @@ services:
       context: .
       dockerfile: Dockerfile
     volumes:
-      - ..:/workspace:cached
+      - ..:/workspaces/2026-DWII:cached
     depends_on:
       - db
     network_mode: service:db
@@ -17,8 +17,10 @@ services:
     restart: unless-stopped
     environment:
       MARIADB_ROOT_PASSWORD: dwii2026
-      MARIADB_DATABASE:      dwii_db
+      MARIADB_DATABASE:      portfolio
       MARIADB_USER:          dwii_user
       MARIADB_PASSWORD:      dwii2026
+    volumes:
+      - ../02_projetoPHP-02_refatorado/sql/setup.sql:/docker-entrypoint-initdb.d/01-setup.sql:ro
     ports:
       - "3306:3306"
