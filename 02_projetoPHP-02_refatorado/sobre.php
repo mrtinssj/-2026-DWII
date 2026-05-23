@@ -17,13 +17,6 @@ $pagina_atual = 'sobre';
 $caminho_raiz = './';
 $titulo_pagina = 'Sobre — Joice Martins';
 
-$formacoes = [
-    [
-        'curso' => 'Ensino Médio Integrado ao Técnico em Informática',
-        'instituicao' => 'IFPR - Centro de Referência Ponta Grossa',
-        'ano' => '2024 - 2026'
-    ]
-];
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -44,23 +37,15 @@ $formacoes = [
         <h1>Sobre mim</h1>
 
         <p>
-            Olá! Sou <strong>Joice Martins</strong>, estudante do
-            Ensino Médio integrado ao curso Técnico em Informática no IFPR.
+            Olá! Sou <strong>Joice Martins</strong>, trabalho na área de marketing, focando em criar soluções e projetos que funcionem de verdade no digital.
         </p>
 
         <p>
-            Tenho interesse em desenvolvimento web e pretendo seguir carreira na área
-            de tecnologia, especialmente em Engenharia de Software.
+            Gosto de colocar a mão na massa e tirar ideias do papel. Minha experiência envolve desde o planejamento de estratégias de marketing e o desenvolvimento de aplicativos com foco comercial, até a criação de plataformas locais focadas em utilidade pública.
+
+No fim das contas, meu objetivo é simples: entender o que o projeto precisa e usar a tecnologia e a criatividade para fazer a coisa acontecer, sem complicação e com foco em resultados reais.
         </p>
 
-        <h2>Formação acadêmica</h2>
-
-        <?php foreach ($formacoes as $f): ?>
-            <p>
-                <?= $f['curso'] ?> — <?= $f['instituicao'] ?>
-                (<?= $f['ano'] ?>)
-            </p>
-        <?php endforeach; ?>
 
         <div class="btn">
             <a href="index.php">Voltar ao início</a>

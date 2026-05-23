@@ -32,11 +32,9 @@ $titulo_pagina = 'Portfólio — Joice Martins';
 // Para personalizar o portfólio: edite APENAS estas variáveis.
 // O HTML abaixo não precisa ser alterado.
 $nome      = 'Joice Martins';
-$descricao = 'Estudante de Técnico em Informática no IFPR, '
-           . 'apaixonada por desenvolvimento web e tecnologia. '
-           . 'Este portfólio documenta minha jornada de aprendizado '
-           . 'ao longo da disciplina de Desenvolvimento Web II.';
-$email     = 'Contato pelo formulário do portfólio';
+$descricao = 'Oi, eu sou a Joice! Esse é o meu projeto, o DWII-2026, e a ideia dele é aprender como funciona um site por completo.
+
+Nesse projeto, eu estou trabalhando com PHP nos bastidores para estruturar toda a lógica, gerenciar os dados e garantir que a plataforma seja rápida e funcional. Está sendo uma experiência massa de colocar a mão na massa, resolver problemas reais de código e ver o projeto criar forma.';
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -77,19 +75,10 @@ $email     = 'Contato pelo formulário do portfólio';
         </h2>
 
         <?php
-        /*
-         * htmlspecialchars() converte caracteres especiais em
-         * entidades HTML antes de exibir qualquer variável.
-         * Exemplo: < vira &lt; | > vira &gt; | " vira &quot;
-         * Isso previne ataques XSS (Cross-Site Scripting).
-         * REGRA: sempre use htmlspecialchars() ao exibir dados variáveis.
-         */
+       
         ?>
         <p><?php echo htmlspecialchars($descricao); ?></p>
 
-        <!-- Cards de informação rápida
-             Cada card tem um ícone e um texto descritivo.
-             As classes .info-cards e .info-card estão no estilo.css -->
         <div class="info-cards">
 
           <div class="info-card">
@@ -100,15 +89,11 @@ $email     = 'Contato pelo formulário do portfólio';
             <span class="card-texto">Desenvolvimento Web II — 2026</span>
           </div>
 
-          <div class="info-card">
-            <span class="card-texto">
-              <?php echo htmlspecialchars($email); ?>
-            </span>
-          </div>
+        
 
-        </div><!-- /info-cards -->
+        </div>
 
-      </div><!-- /texto-container -->
+      </div>
 
     </section>
   </main>

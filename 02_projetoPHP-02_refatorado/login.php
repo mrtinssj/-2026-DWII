@@ -11,7 +11,7 @@
 
         if (isset($_SESSION['bloqueado_ate']) && time() < $_SESSION['bloqueado_ate']) {
 
-            $erro = 'Muitas tentativas. Tente novamente mais tarde.';
+            $erro = 'Voce teve muitas tentativas. Tente novamente mais tarde!';
 
         } else {
 
