@@ -1,4 +1,10 @@
 <?php
+/**
+ * Disciplina: Desenvolvimento Web II (DWII)
+ * Arquivo: painel.php (raiz)
+ * Descrição: Área restrita - exige login via includes/auth.php 
+ */
+
     require_once __DIR__ . '/includes/auth.php';
     requer_login();
 

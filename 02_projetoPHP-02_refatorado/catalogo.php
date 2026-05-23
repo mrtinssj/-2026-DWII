@@ -1,4 +1,13 @@
 <?php
+/** 
+ * Disciplina: Desenvolvimento Web II (DWII)
+ * Projeto: Portfólio Pessoa - versão refatorada
+ * Arquivo: catalogo.php (migrado de 03_pdo/index.php)
+ * Autor: Joice Martins
+ * Data: 09/05/2026
+ * Descrição: Lista pública de tecnologias do banco unificado.
+ * Exibe apenas registros com status = 'ativo'
+*/
     if (session_status() === PHP_SESSION_NONE) session_start();
     $pagina_atual = "catalogo";
     $titulo_pagina = "Catálogo de Tecnologias | Portfólio DWII";
@@ -90,7 +99,7 @@
                 </span>
             </div>
             <p><?php echo htmlspecialchars($tec['descricao']); ?></p>
-            <a href="detalheC.php?id=<?php echo $tec['id']; ?>">
+            <a href="detalhe.php?id=<?php echo $tec['id']; ?>">
                 Ver detalhes
             </a>
         </div>

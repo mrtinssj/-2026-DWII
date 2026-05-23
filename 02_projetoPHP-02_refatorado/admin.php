@@ -1,4 +1,12 @@
 <?php
+/**
+ * Disciplina: Desenvolvimento Web II (DWII)
+ * Aula: 13 - Refatoração Parte V: Painel admin
+ * Descrição: Painel administrativo de projetos em página única.
+ * Lista, cadastra, edita e arquiva (soft delete).
+ * Toda operação e registra na tabela de logs.
+ */
+
     require_once __DIR__ . '/includes/auth.php';
     require_once __DIR__ . '/includes/conexao.php';
     requer_login();

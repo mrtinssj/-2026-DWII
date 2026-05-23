@@ -1,4 +1,9 @@
 <?php
+/**
+ * Disciplina: Desenvolvimento Web II (DWII)
+ * Arquivo: login.php (raiz)
+ * Descrição: Autenticação real contra tabela usuarios (bcrypt)
+ */
     require_once __DIR__ . '/includes/auth.php';
     require_once __DIR__ . '/includes/conexao.php';
 

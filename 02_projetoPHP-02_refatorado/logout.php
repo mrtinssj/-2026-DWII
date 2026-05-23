@@ -1,4 +1,9 @@
 <?php
+/**
+ * Disciplian: Desenvolvimento Web II (DWII)
+ * Arquivo: logout.php (raiz)
+ * Descrição: Encerra a sessão e devolve o usuário à home.
+ */
     require_once __DIR__ . '/includes/auth.php';
     $_SESSION= [];
     IF (ini_get('session.use_cookies')) {

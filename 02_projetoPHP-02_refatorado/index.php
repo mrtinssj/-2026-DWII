@@ -1,23 +1,21 @@
 <?php
 /**
- * ════════════════════════════════════════════════════════════
- * Disciplina : Desenvolvimento Web II (DWII)
- * Projeto    : Portfólio Pessoal — versão refatorada
- * Arquivo    : index.php  (homepage do portfólio)
- * Autor      : Joice Martins
- * Data       : 19/04/2026
- * Descrição  : Homepage do portfólio pessoal.
- *              Converte a apresentação estática (HTML puro) em
- *              PHP dinâmico, integrando cabeçalho, navegação e
- *              rodapé globais via includes.
- * ════════════════════════════════════════════════════════════
+ * ======================================================================================
+ * Arquivo: index.php (raiz do repositório 2026-DWII)
+ * Disciplina: Desenvolvimento Web II (2026-DWII)
+ * Aula: 04 - PHP para Web: Formulários. GET e POST
+ * Autor: Joice Martins
+ * Data:  13/04/2026
+ * Conceitos: Ponto de entrada, array associativo. foreach, date(), htmlspecialchars()
+ * ======================================================================================
+ * 
+ * Hub de navegação - exibido quando o servidor ssobe na raiz:
+ *  php -S localhost:8000
+ * 
+ * Por estar fora das subpastas, este arquivo NÃO usa os 
+ * includes compartilhados (cabecalho.php, nav.php, rodape.php).
+ * Cabeçalho, nav e rodapé são definidos inline aqui.
  */
-
-// ── Variáveis de controle do cabecalho ──────────────────────
-// $pagina_atual → lida pelo nav.php para destacar o item ativo
-// $caminho_raiz → prefixo para caminhos de CSS e links do menu
-//                 './' = estamos na raiz do projeto
-// $titulo_pagina → aparece na aba do navegador
 
 if (session_status() === PHP_SESSION_NONE) {
   session_start();
@@ -27,10 +25,6 @@ $pagina_atual  = 'inicio';
 $caminho_raiz  = './';
 $titulo_pagina = 'Portfólio — Joice Martins';
 
-// ── Dados de apresentação ────────────────────────────────────
-// Centralizamos o conteúdo em variáveis PHP.
-// Para personalizar o portfólio: edite APENAS estas variáveis.
-// O HTML abaixo não precisa ser alterado.
 $nome      = 'Joice Martins';
 $descricao = 'Oi, eu sou a Joice! Esse é o meu projeto, o DWII-2026, e a ideia dele é aprender como funciona um site por completo.
 

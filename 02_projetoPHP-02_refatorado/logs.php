@@ -1,18 +1,24 @@
 <?php
-    require_once __DIR__ . '/includes/auth.php';
-    require_once __DIR__ . '/includes/conexao.php';
+/**
+ * Disciplina: Desenvolvimento Web II (DWII)
+ * Arquivo: logs.php
+ * Descrição: Página de trilha de auditoria do sistema.
+ * Exibe os logs registrados no banco de dados.
+ */
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/conexao.php';
 
-    requer_login();
+requer_login();
 
-    $pdo = conectar();
+$pagina_atual = 'logs';
+$titulo_pagina = 'Histórico do Sistema';
+$caminho_raiz = './';
 
-    $logs = $pdo->query(
-        "SELECT * FROM logs ORDER BY criado_em DESC"
-    )->fetchAll();
+$pdo = conectar();
 
-    $pagina_atual = 'logs';
-    $titulo_pagina = 'Logs do Sistema';
-    $caminho_raiz = './';
+$registrosLog = $pdo
+    ->query("SELECT * FROM logs ORDER BY criado_em DESC")
+    ->fetchAll();
 ?>
 
 <!DOCTYPE html>
@@ -23,70 +29,70 @@
 
 <body>
 
-<main>
-    <div class="container">
+<div class="container">
 
-        <h1 class="titulo-secao">Logs do Sistema</h1>
+    <h1 class="titulo-secao">Histórico de atividades</h1>
 
-        <?php if (empty($logs)): ?>
+    <?php if (!$registrosLog): ?>
 
-            <p>Nenhum log registrado.</p>
+        <div class="card">
+            <p>Não existem registros disponíveis.</p>
+        </div>
 
-        <?php else: ?>
+    <?php else: ?>
 
-            <table class="tabela">
+        <table class="tabela">
 
-                <thead>
+            <thead>
+                <tr>
+                    <th>Registro</th>
+                    <th>Ação realizada</th>
+                    <th>Usuário</th>
+                    <th>Descrição</th>
+                    <th>Data e hora</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <?php foreach ($registrosLog as $registro): ?>
+
+                    <?php
+                    $dataFormatada = date(
+                        'd/m/Y H:i',
+                        strtotime($registro['criado_em'])
+                    );
+                    ?>
+
                     <tr>
-                        <th>ID</th>
-                        <th>Ação</th>
-                        <th>Usuário</th>
-                        <th>Detalhes</th>
-                        <th>Data</th>
+                        <td><?php echo (int) $registro['registro_id']; ?></td>
+
+                        <td>
+                            <?php echo htmlspecialchars($registro['acao']); ?>
+                        </td>
+
+                        <td>
+                            <?php echo htmlspecialchars($registro['usuario_login']); ?>
+                        </td>
+
+                        <td>
+                            <?php echo htmlspecialchars($registro['detalhes']); ?>
+                        </td>
+
+                        <td>
+                            <?php echo $dataFormatada; ?>
+                        </td>
                     </tr>
-                </thead>
 
-                <tbody>
+                <?php endforeach; ?>
 
-                    <?php foreach ($logs as $log): ?>
+            </tbody>
 
-                        <tr>
+        </table>
 
-                            <td>
-                                <?php echo (int) $log['registro_id']; ?>
-                            </td>
+    <?php endif; ?>
 
-                            <td>
-                                <?php echo htmlspecialchars($log['acao']); ?>
-                            </td>
-
-                            <td>
-                                <?php echo htmlspecialchars($log['usuario_login']); ?>
-                            </td>
-
-                            <td>
-                                <?php echo htmlspecialchars($log['detalhes']); ?>
-                            </td>
-
-                            <td>
-                                <?php echo date(
-                                    'd/m/Y H:i',
-                                    strtotime($log['criado_em'])
-                                ); ?>
-                            </td>
-
-                        </tr>
-
-                    <?php endforeach; ?>
-
-                </tbody>
-
-            </table>
-
-        <?php endif; ?>
-
-    </div>
-</main>
+</div>
 
 <?php require_once __DIR__ . '/includes/rodape.php'; ?>
 
